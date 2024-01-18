@@ -57,7 +57,18 @@ Rebuild, run scene, and check console
 
 Again, no manual bindings, method was registered automatically.
 
-##
+## What it does automatically
+By default, all **public** enums are registered:
+- Enums with names register as enums
+- Enums without name registered as constants
+- Enums with [**`GBITFIELD`**](https://github.com/IvanInventor/godot-cppscript/wiki/Macros-reference#gbitfield-) macro are registered as bitfields.
+
+By default, if `auto_methods` on cppscript configuration stage is `True`/`ON`, **`public`** methods are registered automatically.
+
+By default, all registered classes are initialized on `SCENE` stage.
+
+## What it doesn't do automatically
+See [**`Macros reference`**](https://github.com/IvanInventor/godot-cppscript/wiki/Macros-reference) for all available macros.
 ## How does it work?
 - Python script parses .hpp headers and generates code to corresponding `.gen/<header_name>.gen.cpp` file
 - After that, it also generates 3 files to `src/` directory:
