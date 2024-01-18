@@ -155,7 +155,7 @@ class Example : public godot::Object {
 };
 ```
 ### **`GRPC`**
-**`GRPC`** `([authority] [, reliable] [, call_local], [, channel])`
+**`GRPC`** `([rpc_mode] [, transfer_mode] [, call_local], [, channel])`
 Configure as RPC method with respective parameters. See `Node::rpc_config` method and GDScript's `@rpc` in-editor reference.
 
 You need to call **`_rpc_config()`** method on your node to enable configuration either in `void _ready() override` method or on `NOTIFICATION_READY` notification.
