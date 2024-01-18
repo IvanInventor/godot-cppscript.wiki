@@ -8,7 +8,7 @@ in `src/example.hpp`
 // include to extend Label
 #include <godot_cpp/classes/label.hpp>
 
-/include to use cppscript macros
+// include to use cppscript macros
 #include <cppscript.h>
 
 class Example : public godot::Label {
