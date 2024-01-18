@@ -16,6 +16,7 @@ class Example : public godot::Label {
 };
 ```
 When rebuilding, `Example` class will be registered and available in editor's node list, no manual registering needed.
+
 ![image](https://github.com/IvanInventor/godot-cppscript/assets/43908280/676217af-8f1e-4afb-9e3a-a39a4221650a)
 
 
