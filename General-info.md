@@ -1,4 +1,3 @@
-# General info
 ## How to use it
 When [configured](https://github.com/IvanInventor/godot-cppscript#installation-as-project-submodule), created target takes care of generating proper class bindings completely, from class registration, to methods/enums/RPC configuration, automatically or via implemented macros.
 
