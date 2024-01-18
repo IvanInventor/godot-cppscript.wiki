@@ -6,7 +6,7 @@
 - **`GABSTRACT_CLASS`** `(class_name, base_class_name)` - register abstract class
 - **`GINTERNAL_CLASS`** `(class_name, base_class_name)` - register internal class
 
-Macro that you need to put at the **BOTTOM**[^1] of your class declaration to register class and use other macros.
+Macro that you need to put at the **BOTTOM** of your class declaration to register class and use other macros (Technically, if you're not using auto-generated setters/getters, you can put it anywhere).
 ```cpp
 class Example : public godot::Object {
 	// ...
@@ -169,5 +169,3 @@ class Example : public godot::Object {
 	void rpc_example2();
 };
 ```
-
-[^1]: Technically, if you're not using auto-generated setters/getters, you can put it anywhere.
