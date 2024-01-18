@@ -1,5 +1,6 @@
 # All implemented macros
 ## Class declaration
+### **`GCLASS`**
 - **`GCLASS`** `(class_name, base_class_name)` - register class
 - **`GVIRTUAL_CLASS`** `(class_name, base_class_name)` - register virtual class
 - **`GABSTRACT_CLASS`** `(class_name, base_class_name)` - register abstract class
@@ -14,6 +15,7 @@ class Example : public godot::Object {
 };
 ```
 ## Other macros
+### **`GINIT_LEVEL_***`**
 - **`GINIT_LEVEL_CORE`** `()`
 - **`GINIT_LEVEL_SERVERS`** `()`
 - **`GINIT_LEVEL_SCENE`** `()`
@@ -27,7 +29,7 @@ class Example : public godot::Object {
 	// ...
 };
 ```
-## 
+### *`GSIGNAL`**
 - **`GSIGNAL`** `(signal_name, [[arg_type], arg_name], ...)`
 
 Register signal **`signal_name`** with N arguments of type **`arg_type`** or **`Variant`**.
@@ -39,7 +41,7 @@ class Example : public godot::Object {
 	// ...
 };
 ```
-## 
+### **`GPROPERTY`**
 - **`GPROPERTY`** `(setter, getter [, property_hint] [, property_hint_string])`
 
 Register property with setter/getter, and optional property hint and property string. Incorrect property types will raise compiler error.
@@ -69,7 +71,7 @@ class Example : public godot::Object {
 	Ref<Texture> anim_any;
 };
 ```
-##
+### **`GGROUP/GSUBGROUP`**
 - **`GGROUP`** `(group_name)`
 - **`GSUBGROUP`** `(subgroup_name)`
 
@@ -90,7 +92,8 @@ class Example : public godot::Object {
 	Vector2 vec_prop;
 };
 ```
-### **`GBITFIELD`** `()`
+### **`GBITFIELD`**
+**`GBITFIELD`** `()`
 
 Register next enum as a bitfield. You have to set proper flags by yourself.
 ```cpp
@@ -105,7 +108,7 @@ public:
 	};
 };
 ```
-##
+### *`GMETHOD`**
 **`GMETHOD`** `()`
 
 Register next method. Useful when auto-registering methods is disabled, or when you need to register private method. Compiler error will be raised if method signature is not supported.
@@ -116,7 +119,7 @@ class Example : public godot::Object {
 	void do_something();
 };
 ```
-##
+### **`GIGNORE`**
 **`GIGNORE`** `()`
 
 Ignore next method/enum/constant declaration.
@@ -138,7 +141,7 @@ class Example : public godot::Object {
 	};
 };
 ```
-##
+### **`GVARARG`**
 **`GVARARG`** `([[arg_type] arg_name], ...)`
 
 Register vararg method. Takes argument names list with optional types similar to **`GSIGNAL`**. 
@@ -151,7 +154,7 @@ class Example : public godot::Object {
 	Variant varargs_func_example(const Variant **args, GDExtensionInt arg_count, GDExtensionCallError &error);
 };
 ```
-##
+### **`GRPC`**
 **`GRPC`** `([authority] [, reliable] [, call_local], [, channel])`
 Configure as RPC method with respective parameters. See `Node::rpc_config` method and GDScript's `@rpc` in-editor reference.
 
