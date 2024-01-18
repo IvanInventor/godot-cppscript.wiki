@@ -19,7 +19,7 @@ When rebuilding, `Example` class will be registered and available in editor's no
 
 ![image](https://github.com/IvanInventor/godot-cppscript/assets/43908280/676217af-8f1e-4afb-9e3a-a39a4221650a)
 
-### 
+***
 
 Add a method to class and implement it
 
@@ -59,7 +59,7 @@ Rebuild, run scene, and check console
 
 Again, no manual bindings, method was registered automatically.
 
-### 
+***
 
 Add an int property
 ```cpp
