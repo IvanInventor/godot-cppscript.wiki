@@ -91,6 +91,8 @@ By default, if `auto_methods` on cppscript configuration stage is `True`/`ON`, *
 
 By default, all registered classes are initialized on `SCENE` stage.
 
+In **`GPROPERTY`** macro, if you specify non-existent setter or getter, it will be generated automatically, and it will even be available it C++ code.
+
 ## What it doesn't do automatically
 See [**`Macros reference`**](https://github.com/IvanInventor/godot-cppscript/wiki/Macros-reference) for all available macros.
 ## How does it work?
