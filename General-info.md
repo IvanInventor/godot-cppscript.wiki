@@ -18,7 +18,7 @@ class Example : public godot::Label {
 When rebuilding, `Example` class will be registered and available in editor's node list, no manual registering needed.
 
 ![image](https://github.com/IvanInventor/godot-cppscript/assets/43908280/676217af-8f1e-4afb-9e3a-a39a4221650a)
-
+###
 Add a method to class and implement it
 
 in `src/example.hpp`
@@ -56,6 +56,26 @@ Rebuild, run scene, and check console
 ![image](https://github.com/IvanInventor/godot-cppscript/assets/43908280/c4867fe6-38b3-4a93-a878-370503444652)
 
 Again, no manual bindings, method was registered automatically.
+###
+Add an int property
+```cpp
+class Example : public godot::Label {
+
+	GPROPERTY(set_intprop, get_intprop);
+	int intprop = 100;
+
+public:
+
+	void do_something();
+
+	GCLASS(Example, godot::Label);
+};
+```
+Rebuild, reload project, and check the result
+
+![image](https://github.com/IvanInventor/godot-cppscript/assets/43908280/97861ca4-9d7a-4c3a-82f8-842832454759)
+
+This time, it's not just auto-registered property, it's also auto-generated setter/getter. No time wasted on methods, similar in 90% of use cases.
 
 ## What it does automatically
 By default, all **public** enums are registered:
