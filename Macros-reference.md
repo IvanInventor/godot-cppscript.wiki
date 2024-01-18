@@ -29,7 +29,7 @@ class Example : public godot::Object {
 	// ...
 };
 ```
-### *`GSIGNAL`**
+### **`GSIGNAL`**
 - **`GSIGNAL`** `(signal_name, [[arg_type], arg_name], ...)`
 
 Register signal **`signal_name`** with N arguments of type **`arg_type`** or **`Variant`**.
