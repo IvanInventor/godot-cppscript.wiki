@@ -60,8 +60,8 @@ Again, no manual bindings, method was registered automatically.
 ## What it does automatically
 By default, all **public** enums are registered:
 - Enums with names register as enums
-- Enums without name registered as constants
-- Enums with [**`GBITFIELD`**](https://github.com/IvanInventor/godot-cppscript/wiki/Macros-reference#gbitfield-) macro are registered as bitfields.
+- Enums without name register as constants
+- Enums with [**`GBITFIELD`**](https://github.com/IvanInventor/godot-cppscript/wiki/Macros-reference#gbitfield-) macro register as bitfields.
 
 By default, if `auto_methods` on cppscript configuration stage is `True`/`ON`, **`public`** methods are registered automatically.
 
