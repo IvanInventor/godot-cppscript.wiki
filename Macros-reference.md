@@ -90,8 +90,7 @@ class Example : public godot::Object {
 	Vector2 vec_prop;
 };
 ```
-##
-**`GBITFIELD`** `()`
+### **`GBITFIELD`** `()`
 
 Register next enum as a bitfield. You have to set proper flags by yourself.
 ```cpp
