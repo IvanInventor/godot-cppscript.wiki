@@ -108,7 +108,7 @@ public:
 	};
 };
 ```
-### *`GMETHOD`**
+### **`GMETHOD`**
 **`GMETHOD`** `()`
 
 Register next method. Useful when auto-registering methods is disabled, or when you need to register private method. Compiler error will be raised if method signature is not supported.
