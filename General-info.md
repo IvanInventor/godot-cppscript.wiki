@@ -87,14 +87,15 @@ By default, all **public** enums are registered:
 - Enums without name register as constants
 - Enums with [**`GBITFIELD`**](https://github.com/IvanInventor/godot-cppscript/wiki/Macros-reference#gbitfield-) macro register as bitfields.
 
-By default, if `auto_methods` on cppscript configuration stage is `True`/`ON`, **`public`** methods are registered automatically.
+By default, if `auto_methods` on cppscript configuration stage is `True`/`ON`, **`public`** methods are registered automatically. See [**`GMETHOD`**](https://github.com/IvanInventor/godot-cppscript/wiki/Macros-reference#gmethod) macro to force register method.
 
-By default, all registered classes are initialized on `SCENE` stage.
+By default, all registered classes are initialized on `SCENE` stage. See [**`GINIT_LEVEL`**](https://github.com/IvanInventor/godot-cppscript/wiki/Macros-reference#ginit_level_) macro to checnge init level.
 
-In **`GPROPERTY`** macro, if you specify non-existent setter or getter, it will be generated automatically, and it will even be available it C++ code.
+In **`GPROPERTY`** macro, if you specify non-existent setter or getter, it will be generated automatically, and it will even be available in C++ code.
 
 ## What it doesn't do automatically
 See [**`Macros reference`**](https://github.com/IvanInventor/godot-cppscript/wiki/Macros-reference) for all available macros.
+
 ## How does it work?
 - Python script parses .hpp headers and generates code to corresponding `.gen/<header_name>.gen.cpp` file
 - After that, it also generates 3 files to `src/` directory:
