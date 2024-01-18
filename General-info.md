@@ -1,4 +1,5 @@
-# How to use it
+# General info
+## How to use it
 When [configured](https://github.com/IvanInventor/godot-cppscript#installation-as-project-submodule), created target takes care of generating proper class bindings completely, from class registration, to methods/enums/RPC configuration, automatically or via implemented macros.
 
 Start with simple class extending Label node
@@ -19,8 +20,46 @@ When rebuilding, `Example` class will be registered and available in editor's no
 
 ![image](https://github.com/IvanInventor/godot-cppscript/assets/43908280/676217af-8f1e-4afb-9e3a-a39a4221650a)
 
+Add a method to class and implement it
 
-# How does it work?
+in `src/example.hpp`
+```cpp
+class Example : public godot::Label {
+
+public:
+
+	void do_something();
+
+	GCLASS(Example, godot::Label);
+};
+```
+in `src/example.hpp`
+```cpp
+#include <godot_cpp/variant/utility_functions.hpp>
+
+#include "example.hpp"
+
+using namespace godot;
+
+void Example::do_something() {
+	UtilityFunctions::print("GDExtension working!");
+}
+```
+Add node to scene, and attach this script
+```postscript
+extends Example
+
+func _ready():
+	do_something()
+```
+Rebuild, run scene, and check console
+
+![image](https://github.com/IvanInventor/godot-cppscript/assets/43908280/c4867fe6-38b3-4a93-a878-370503444652)
+
+Again, no manual bindings, method was registered automatically.
+
+##
+## How does it work?
 - Python script parses .hpp headers and generates code to corresponding `.gen/<header_name>.gen.cpp` file
 - After that, it also generates 3 files to `src/` directory:
   - **`properties.gen.h`**
