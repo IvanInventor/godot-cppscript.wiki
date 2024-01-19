@@ -110,3 +110,6 @@ See [**`Macros reference`**](https://github.com/IvanInventor/godot-cppscript/wik
 
     Small header that you need to include in headers to use cppscript macros.
 - Then, your configuration, added to existing SCons/CMake scripts, adds needed paths and sources to targets, and builders compile as usual
+
+## Why unique header name over `cppscript.h` is preferred?
+Theoretically, with how i implemented it, it's possible for multiple subprojects of main project to use it, and if some of them need headers of another one, single `cppscript.h` name will cause errors, because it's made to include headers specific to this project. Just renaming your header to unique name will help to avoid future errors.
