@@ -85,7 +85,7 @@ This time, it's not just auto-registered property, it's also auto-generated sett
 By default, all **public** enums are registered:
 - Enums with names register as enums
 - Enums without name register as constants
-- Enums with [**`GBITFIELD`**](https://github.com/IvanInventor/godot-cppscript/wiki/Macros-reference#gbitfield-) macro register as bitfields.
+- Enums with [**`GBITFIELD`**](https://github.com/IvanInventor/godot-cppscript/wiki/Macros-reference#gbitfield) macro register as bitfields.
 
 By default, if `auto_methods` on cppscript configuration stage is `True`/`ON`, **`public`** methods are registered automatically. See [**`GMETHOD`**](https://github.com/IvanInventor/godot-cppscript/wiki/Macros-reference#gmethod) macro to force register method.
 
