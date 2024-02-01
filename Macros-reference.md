@@ -156,6 +156,7 @@ class Example : public godot::Object {
 ```
 ### **`GRPC`**
 **`GRPC`** `([rpc_mode] [, transfer_mode] [, call_local], [, channel])`
+
 Configure as RPC method with respective parameters. See `Node::rpc_config` method and GDScript's `@rpc` in-editor reference.
 
 You need to call **`_rpc_config()`** method on your node to enable configuration either in `void _ready() override` method or on `NOTIFICATION_READY` notification.
@@ -168,4 +169,107 @@ class Example : public godot::Object {
 	GRPC(any_peer, unreliable_ordered, call_remote, 42);
 	void rpc_example2();
 };
+```
+
+### **`GBIND_METHODS_PREPEND`**
+### **`GBIND_METHODS_APPEND`**
+**`GBIND_METHODS_PREPEND`** `(code)`
+
+**`GBIND_METHODS_APPEND`** `(code)`
+
+Prepends/appends code to `_bind_methods` body. You can use it for adding custom code (changes to generated `.cpp` files are discarded after respected header file change), or for runtime-heavy calls (file, database access).
+```cpp
+class Example : public godot::Object {
+	// ...
+	// Make sure you include what you need to call
+	// in your header
+	GBIND_METHODS_PREPEND(
+	String load_enum_names = get_enum_names();
+	);
+
+	GPROPERTY(set_enum, get_enum,
+		enum, load_enum_names);
+		//    ^^^^^^^^^^^^^^
+	int enum_names;
+
+	GCLASS(Example, godot::Object);
+};
+```
+Result
+```cpp
+void Example::_bind_methods() {
+
+	String enum_names = get_enum_names();
+	
+	Method<&Example123::get_enum>::bind(D_METHOD("get_enum"));
+	Method<&Example123::set_enum>::bind(D_METHOD("set_enum", "value"));
+
+
+		ADD_PROPERTY(MakePropertyInfo<decltype(enum_names)>("enum_names", PROPERTY_HINT_ENUM, load_enum_names), "set_enum", "get_enum");
+												//    ^^^^^^^^^^^^^^^
+}
+```
+
+### **`GRESOURCE_LOADER`**
+### **`GRESOURCE_SAVER`**
+**`GRESOURCE_LOADER`** `()`
+
+**`GRESOURCE_SAVER`** `()`
+
+Registers custom resource [loader](https://docs.godotengine.org/en/stable/classes/class_resourceformatloader.html)/[saver](https://docs.godotengine.org/en/stable/classes/class_resourceformatsaver.html) in engine. See [documentation](https://docs.godotengine.org/en/stable/contributing/development/core_and_modules/custom_resource_format_loaders.html) for correct class implementation. Macro handles loader/saver instance creation and registration in engine.
+```cpp
+class ExampleLoader : public godot::ResourceFormatLoader {
+	GRESOURCE_LOADER();
+public:
+	// ...
+	// Implement needed virtual methods here
+	// ...
+
+	GCLASS(ExampleLoader, godot::ResourceFormatLoader);
+};
+```
+
+### **`GEDITOR_PLUGIN`**
+**`GEDITOR_PLUGIN`** `()`
+
+Registers editor plugin. See [documentation]() for correct plugin implementation. Assumes [`GINIT_LEVEL_EDITOR`](https://github.com/IvanInventor/godot-cppscript/wiki/Macros-reference/_edit#ginit_level_)
+```cpp
+class ExamplePlugin : public godot::EditorPlugin {
+	GEDITOR_PLUGIN();
+
+	// ...
+	// Implement needed virtual methods here
+	// ...
+
+	GCLASS(ExamplePlugin, godot::EditorPlugin);
+};
+```
+
+### **`GSINGLETON`**
+**`GSINGLETON`** `()`
+
+Registers singleton in engine. You **must** implement `get_singleton` method to return pointer to singleton instance. Macro handles instance creation and deletion. See example for usual singleton creation.
+```cpp
+// .hpp file
+class ExampleSingleton : public godot::Node {
+	GSINGLETON();
+
+	static ExampleSingleton* singleton;
+	
+public:
+	ExampleSingleton();
+
+	static ExampleSingleton* get_singleton();
+
+	GCLASS(ExampleSingleton, godot::Node);
+};
+// .cpp file
+ExampleSingleton* ExampleSingleton::singleton;
+
+ExampleSingleton::ExampleSingleton() {
+	singleton = this;
+}
+ExampleSingleton* ExampleSingletonget_singleton() {
+	return singleton;
+}
 ```
