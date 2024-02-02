@@ -34,7 +34,7 @@ public:
 	GCLASS(Example, godot::Label);
 };
 ```
-in `src/example.hpp`
+in `src/example.cpp`
 ```cpp
 #include <godot_cpp/variant/utility_functions.hpp>
 
