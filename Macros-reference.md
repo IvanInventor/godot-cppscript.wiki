@@ -44,7 +44,9 @@ class Example : public godot::Object {
 ### **`GPROPERTY`**
 - **`GPROPERTY`** `(setter, getter [, property_hint] [, property_hint_string])`
 
-Register property with setter/getter, and optional property hint and property string. Incorrect property types will raise compiler error.
+Register property with `setter`/`getter`, and optional property hint and property string. Incorrect property types will raise compiler error.
+
+If provided `setter`/`getter` method doesn't exist, it will be generated automatically by the same name and available from C++.
 
 Optional `property_hint` expands to `PROPERTY_HINT_<PROPERTY_HINT>`. See `PropertyHint` enum in editor reference for possible type hints and for hint strings for each specific hint type.
 
