@@ -46,7 +46,7 @@ class Example : public godot::Object {
 
 Register property with setter/getter, and optional property hint and property string. Incorrect property types will raise compiler error.
 
-Optional `property_hint` expands to `PROPERTY_HINT_<PROPERTY_NAME>`. See `PropertyHint` enum in editor reference for possible type hints and for hint strings for each specific hint type.
+Optional `property_hint` expands to `PROPERTY_HINT_<PROPERTY_HINT>`. See `PropertyHint` enum in editor reference for possible type hints and for hint strings for each specific hint type.
 
 Use `Ref<ResourceType>` properties for reference-counted properties.
 
