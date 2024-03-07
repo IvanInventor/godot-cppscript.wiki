@@ -14,14 +14,14 @@ class Example : public godot::Object {
 	GCLASS(Example, godot::Object);
 };
 ```
-## Other macros
+## Class macros
 ### **`GINIT_LEVEL_***`**
 - **`GINIT_LEVEL_CORE`** `()`
 - **`GINIT_LEVEL_SERVERS`** `()`
 - **`GINIT_LEVEL_SCENE`** `()`
 - **`GINIT_LEVEL_EDITOR`** `()`
 
-Register class at respective init level. Scene level by default. See `godot::ModuleInitializationLevel`.
+Register class at corresponding init level. Scene level by default. See `godot::ModuleInitializationLevel`.
 ```cpp
 class Example : public godot::Object {
 	GINIT_LEVEL_CORE();
@@ -159,7 +159,7 @@ class Example : public godot::Object {
 ### **`GRPC`**
 **`GRPC`** `([rpc_mode] [, transfer_mode] [, call_local], [, channel])`
 
-Configure as RPC method with respective parameters. See `Node::rpc_config` method and GDScript's `@rpc` in-editor reference.
+Configure as RPC method with corresponding parameters. See `Node::rpc_config` method and GDScript's `@rpc` in-editor reference.
 
 You need to call **`_rpc_config()`** method on your node to enable configuration either in `void _ready() override` method or on `NOTIFICATION_READY` notification.
 ```cpp
@@ -179,7 +179,7 @@ class Example : public godot::Object {
 
 **`GBIND_METHODS_APPEND`** `(code)`
 
-Prepends/appends code to `_bind_methods` body. You can use it for adding custom code (changes to generated `.cpp` files are discarded after respected header file change), or for runtime-heavy calls (file, database access).
+Prepends/appends code to `_bind_methods` body. You can use it for adding custom code (changes to generated `.cpp` files are discarded after corresponding header file change), or for runtime-heavy calls (file, database access).
 ```cpp
 class Example : public godot::Object {
 	// ...
@@ -274,4 +274,38 @@ ExampleSingleton::ExampleSingleton() {
 ExampleSingleton* ExampleSingletonget_singleton() {
 	return singleton;
 }
+```
+
+### **`GSTATIC_MEMBER`**
+**`GSTATIC_MEMBER`** `(type, name [, init])`
+
+Defines static member `name` of `type` type, which initializes by `type(init)` expression and destructs, if needed, at corresponding [init level](https://github.com/IvanInventor/godot-cppscript/wiki/Macros-reference#ginit_level_). Macro also handles creating member definition in generated source file (no need for 'type Class::name = ...;' line in your .cpp file)
+```cpp
+class Example : public godot::Node {
+	GSTATIC_MEMBER(godot::String, static_str, "123456");
+
+	GCLASS(Example, godot::Node);
+};
+```
+
+## Other macros
+
+### **`SNAME`**
+**`SNAME`** `(string_literal)`
+
+Similar to Godot engine's SNAME macro idea or GDScript's `&"string_name"` syntax, it creates static instance of StringName and returns reference to it. It guarantees that `StringName` exists before calling this lambda, but not that `StringName`s with same string literal are the same object.
+```cpp
+#include <godot_cpp/classes/input.hpp>
+#include <godot_cpp/classes/input_event.hpp>
+
+class Example : public godot::Node {
+
+	void _input(const godot::Ref<godot::InputEvent>& ev) override {
+		if(godot::Input::get_singleton()->is_action_just_pressed(SNAME("my_action")))
+			godot::UtilityFunctions::print("Action pressed");
+	}
+
+
+	GCLASS(Example, godot::Node);
+};
 ```
