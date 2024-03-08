@@ -201,7 +201,7 @@ Result
 ```cpp
 void Example::_bind_methods() {
 
-	String enum_names = get_enum_names();
+	String load_enum_names = get_enum_names();
 	
 	Method<&Example123::get_enum>::bind(D_METHOD("get_enum"));
 	Method<&Example123::set_enum>::bind(D_METHOD("set_enum", "value"));
