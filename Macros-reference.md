@@ -279,7 +279,7 @@ ExampleSingleton* ExampleSingletonget_singleton() {
 ### **`GSTATIC_MEMBER`**
 **`GSTATIC_MEMBER`** `(type, name [, init])`
 
-Defines static member `name` of `type` type, which initializes by `type(init)` expression and destructs, if needed, at corresponding [init level](https://github.com/IvanInventor/godot-cppscript/wiki/Macros-reference#ginit_level_). Macro also handles creating member definition in generated source file (no need for 'type Class::name = ...;' line in your .cpp file)
+Defines static member `name` of `type` type, which initializes by `type(init)` expression and destructs, if needed, at corresponding [init level](https://github.com/IvanInventor/godot-cppscript/wiki/Macros-reference#ginit_level_). Macro also handles creating member definition in generated source file (no need for `type Class::name = ...;` line in your .cpp file)
 ```cpp
 class Example : public godot::Node {
 	GSTATIC_MEMBER(godot::String, static_str, "123456");
