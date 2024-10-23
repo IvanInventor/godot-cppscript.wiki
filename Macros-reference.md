@@ -6,7 +6,7 @@
 - **`GABSTRACT_CLASS`** `(class_name, base_class_name)` - register abstract class
 - **`GINTERNAL_CLASS`** `(class_name, base_class_name)` - register internal class
 
-Macro that you need to put in your class declaration to register class and use other macros (replaces `GDCLASS`).
+Macro that you need to put in your class declaration to register class and use other macros (replaces `GDCLASS` and `_bind_methods` method).
 ```cpp
 class Example : public godot::Object {
 	GCLASS(Example, godot::Object);
